@@ -10,9 +10,9 @@ resource "aws_s3_bucket" "main" {
   bucket = "${var.bucket_name}-${random_id.suffix.hex}"
 
   tags = merge(var.common_tags, {
-    Name        = "${var.bucket_name}-${random_id.suffix.hex}"
-    Purpose     = "file-uploads"
-    CostCenter  = "learning"
+    Name       = "${var.bucket_name}-${random_id.suffix.hex}"
+    Purpose    = "file-uploads"
+    CostCenter = "learning"
   })
 }
 

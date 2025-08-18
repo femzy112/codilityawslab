@@ -15,11 +15,11 @@ resource "aws_sqs_queue" "main" {
   name = "${var.queue_name}-${var.environment}"
 
   # Queue Configuration
-  delay_seconds                  = 60
-  max_message_size              = 8192
-  message_retention_seconds     = 172800
-  receive_wait_time_seconds     = 15
-  visibility_timeout_seconds    = 15
+  delay_seconds              = 60
+  max_message_size           = 8192
+  message_retention_seconds  = 172800
+  receive_wait_time_seconds  = 15
+  visibility_timeout_seconds = 15
 
   # Dead Letter Queue Configuration
   redrive_policy = jsonencode({
@@ -28,9 +28,9 @@ resource "aws_sqs_queue" "main" {
   })
 
   tags = merge(var.common_tags, {
-    Name        = "${var.queue_name}-${var.environment}"
-    Purpose     = "file-upload-notifications"
-    CostCenter  = "learning"
+    Name       = "${var.queue_name}-${var.environment}"
+    Purpose    = "file-upload-notifications"
+    CostCenter = "learning"
   })
 }
 
