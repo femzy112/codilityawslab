@@ -13,6 +13,10 @@ crash.*.log
 *.tfvars
 *.tfvars.json
 
+# Include specific .tfvars files for environments
+!environments/dev.tfvars
+!environments/prod.tfvars
+
 # Ignore override files as they are usually used to override resources locally
 override.tf
 override.tf.json
