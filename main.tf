@@ -152,11 +152,11 @@ resource "aws_vpc_endpoint" "s3" {
 
 # SQS VPC Endpoint
 resource "aws_vpc_endpoint" "sqs" {
-  vpc_id              = aws_vpc.main.id
-  service_name        = "com.amazonaws.${var.aws_region}.sqs"
-  vpc_endpoint_type   = "Interface"
-  subnet_ids          = aws_subnet.private[*].id
-  security_group_ids  = [aws_security_group.vpc_endpoints.id]
+  vpc_id             = aws_vpc.main.id
+  service_name       = "com.amazonaws.${var.aws_region}.sqs"
+  vpc_endpoint_type  = "Interface"
+  subnet_ids         = aws_subnet.private[*].id
+  security_group_ids = [aws_security_group.vpc_endpoints.id]
 
   tags = merge(var.common_tags, {
     Name = "sqs-endpoint-${var.environment}"
@@ -181,9 +181,9 @@ resource "aws_s3_bucket" "main" {
   }
 
   tags = merge(var.common_tags, {
-    Name        = "${var.bucket_name}-${random_id.suffix.hex}"
-    Purpose     = "file-uploads"
-    CostCenter  = "learning"
+    Name       = "${var.bucket_name}-${random_id.suffix.hex}"
+    Purpose    = "file-uploads"
+    CostCenter = "learning"
   })
 }
 
@@ -202,11 +202,11 @@ resource "aws_sqs_queue" "main" {
   name = "${var.queue_name}-${var.environment}"
 
   # Queue Configuration
-  delay_seconds                  = 60
-  max_message_size              = 8192
-  message_retention_seconds     = 172800
-  receive_wait_time_seconds     = 15
-  visibility_timeout_seconds    = 15
+  delay_seconds              = 60
+  max_message_size           = 8192
+  message_retention_seconds  = 172800
+  receive_wait_time_seconds  = 15
+  visibility_timeout_seconds = 15
 
   # Dead Letter Queue Configuration
   redrive_policy = jsonencode({
@@ -215,9 +215,9 @@ resource "aws_sqs_queue" "main" {
   })
 
   tags = merge(var.common_tags, {
-    Name        = "${var.queue_name}-${var.environment}"
-    Purpose     = "file-upload-notifications"
-    CostCenter  = "learning"
+    Name       = "${var.queue_name}-${var.environment}"
+    Purpose    = "file-upload-notifications"
+    CostCenter = "learning"
   })
 }
 
